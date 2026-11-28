@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidad · Hacienda Antares</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Política de tratamiento de datos personales de Hacienda Antares (Ley 1581 de 2012).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: resumen arriba, barra de secciones fija, una columna de lectura con bloques visuales. */
+:root{
+  --bg:#FBFCF7;--surface:#FFFFFF;--ink:#1E2B24;--muted:#5D6B63;
+  --green:#2E8B57;--green-soft:#E3F3E9;--sun:#FFC93C;--sun-soft:#FFF4D1;
+  --coral:#E8603E;--coral-soft:#FFE9E2;--line:#E4EAE3;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  --r:18px;color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--body)}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(18px, env(safe-area-inset-left, 0px));padding-right:max(18px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.money{font-weight:700;color:var(--green);white-space:nowrap}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,252,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-star{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center;overflow:hidden}
+.logo-star img{width:100%;height:100%;object-fit:cover;display:block}
+.logo b{font:800 20px/1 var(--display)}
+.logo small{display:block;font:500 12px/1.2 var(--body);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font:700 15px/1 var(--body);text-decoration:none;background:var(--green);color:#fff;border:0}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.tabs a:hover,.tabs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Intro */
+.intro{padding-block:40px 8px}
+.eyebrow{font:700 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.intro h1{font-size:clamp(34px,6vw,58px);font-weight:800;margin-block:12px 12px}
+.intro p{color:var(--muted);max-width:40em;margin:0}
+.updated{display:inline-block;margin-top:14px;background:var(--sun-soft);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:500}
+
+/* Essentials */
+.essentials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-block:28px 8px}
+.ess{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start;min-width:0}
+.ess .ic{width:44px;height:44px;border-radius:12px;background:var(--sun-soft);display:grid;place-items:center;font-size:22px;flex:none}
+.ess small{display:block;font:700 12px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ess b{display:block;font:800 21px/1.15 var(--display)}
+.ess span{font-size:14px;color:var(--muted)}
+
+/* Sections */
+.doc{display:grid;gap:22px;padding-block:28px 60px}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;scroll-margin-top:130px;min-width:0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-head .ic{width:48px;height:48px;border-radius:14px;background:var(--green-soft);display:grid;place-items:center;font-size:24px;flex:none}
+.sec-head small{display:block;font:700 12px/1 var(--body);letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.sec-head h2{font-size:clamp(22px,3vw,28px)}
+.sub{font-size:18px;margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.note{margin:16px 0 0;color:var(--muted);font-size:15px}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+
+/* Contact cards */
+.contact{background:var(--bg);border-radius:14px;padding:14px 16px;min-width:0}
+.contact small{display:block;font:700 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.contact b{font-weight:500;overflow-wrap:anywhere}
+.contact.wide{grid-column:1 / -1}
+
+/* Rule rows */
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.rules li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E8B57' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.rules.dot li::before{background:var(--sun-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23B07D00'/%3E%3C/svg%3E") center/14px no-repeat}
+.rules.x li::before{background:var(--coral-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8603E' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/12px no-repeat}
+.rules li span{min-width:0}
+
+/* Icon notes */
+.icon-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.icon-item{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:14px 16px;min-width:0}
+.icon-item i{font-style:normal;font-size:20px;line-height:1.3}
+
+/* Time cards */
+.time-card{border-radius:16px;padding:20px;background:var(--green-soft);min-width:0}
+.time-card h3{font-size:18px;margin-bottom:12px}
+.time-row{display:flex;justify-content:space-between;gap:12px;padding-block:8px;border-top:1px solid rgba(46,139,87,.18)}
+.time-row:first-of-type{border-top:0}
+.time-row span{color:var(--muted)}
+.time-row b{font-family:var(--display);font-size:18px;text-align:right}
+.time-card.alt{background:var(--sun-soft)}
+.time-card.alt .time-row{border-color:rgba(176,125,0,.2)}
+
+.time-big{background:var(--green-soft);border-radius:16px;padding:18px 20px;min-width:0}
+.time-big small{display:block;font:700 12px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.time-big b{font:800 30px/1 var(--display)}
+.time-big span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.time-big.alt{background:var(--sun-soft)}
+
+/* Price cards */
+.price-card{border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.price-card h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.price-card .big{font:800 26px/1 var(--display);color:var(--green)}
+.price-card .big small{font:500 14px var(--body);color:var(--muted)}
+.price-card .rules{gap:8px;font-size:15.5px}
+
+/* Chips & bring */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--green-soft);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:500}
+.bring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bring div{background:var(--sun-soft);border-radius:14px;padding:14px;font-weight:500;display:flex;gap:10px;align-items:center}
+.bring i{font-style:normal;font-size:22px}
+
+/* Two-up cards */
+.half{border-radius:16px;padding:22px;background:var(--bg);min-width:0}
+.half h3{font-size:19px;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.warn{background:var(--coral-soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14.5px}
+
+/* Fines */
+.ban{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ban div{background:var(--coral-soft);border-radius:12px;padding:12px 14px;font-weight:500;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.ban i{font-style:normal}
+.fines{display:grid;gap:8px}
+.fine{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
+.fine span{font-weight:500;flex:1 1 220px;min-width:0}
+.fine b{font-size:15px;text-align:right}
+.fine b.hard{color:var(--coral)}
+
+/* Acceptance */
+.accept{background:var(--green);color:#fff;border:0}
+.accept .sec-head .ic{background:rgba(255,255,255,.18)}
+.accept .sec-head small{color:rgba(255,255,255,.75)}
+.accept p{margin:0 0 12px;color:rgba(255,255,255,.92)}
+.accept .thanks{font:700 20px/1.3 var(--display);color:#fff;margin:6px 0 18px}
+.accept .btn{background:#fff;color:var(--green)}
+
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .essentials,.grid3,.bring{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .sec{padding:22px 18px}
+  .essentials,.grid2,.grid3,.bring,.icon-list,.ban{grid-template-columns:minmax(0,1fr)}
+  .nav .btn-ghost span{display:none}
+  .fine b{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>.sec p{margin:0 0 12px}.sec p:last-child{margin-bottom:0}</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="Volver a Hacienda Antares">
+        <span class="logo-star"><img src="logo.png" alt=""></span>
+        <span><b>Antares</b><small>Finca en alquiler</small></span>
+      </a>
+      <a class="btn btn-ghost" href="index.html">← <span>Volver al inicio</span></a>
+    </div>
+    <nav class="tabs" aria-label="Secciones de la política">
+      <a href="#responsable">Responsable</a>
+      <a href="#datos">Qué datos</a>
+      <a href="#finalidades">Para qué</a>
+      <a href="#compartimos">Con quién</a>
+      <a href="#derechos">Tus derechos</a>
+      <a href="#reclamos">Consultas y reclamos</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#cambios">Cambios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <span class="eyebrow">Hacienda Antares</span>
+    <h1>Política de tratamiento de datos personales</h1>
+    <p>Aquí te contamos qué datos tuyos recibimos cuando reservas o nos escribes, para qué los usamos y cómo puedes consultarlos, corregirlos o pedir que los borremos. Esta política sigue la Ley 1581 de 2012 y el Decreto 1074 de 2015.</p>
+    <span class="updated">Vigente desde: 27 nov 2026</span>
+  </section>
+
+  <div class="doc">
+
+    <section class="sec" id="responsable">
+      <div class="sec-head"><span class="ic">🏡</span><div><small>01 · RESPONSABLE</small><h2>Quién es el responsable</h2></div></div>
+      <div class="grid2">
+        <div class="contact"><small>Responsable</small><b>Hacienda Antares · Isabella Collazos Folleco</b></div>
+        <div class="contact"><small>Ubicación</small><b>Candelaria (Valle del Cauca), Colombia</b></div>
+        <div class="contact wide"><small>Dirección</small><b>Callejón Las Palmas 3 – 605, Corregimiento El Bolo San Isidro</b></div>
+        <div class="contact"><small>Correo</small><b><a href="mailto:haciendantares@gmail.com">haciendantares@gmail.com</a></b></div>
+        <div class="contact"><small>WhatsApp</small><b><a href="https://wa.me/573174287007" target="_blank" rel="noopener">(+57) 317 428 7007</a></b></div>
+        <div class="contact wide"><small>Sitio web</small><b>haciendantares.com</b></div>
+      </div>
+    </section>
+
+    <section class="sec" id="datos">
+      <div class="sec-head"><span class="ic">📋</span><div><small>02 · QUÉ DATOS RECOGEMOS</small><h2>Qué datos recibimos</h2></div></div>
+      <ul class="rules">
+        <li><span>Nombre, número de celular y los mensajes que nos envías cuando nos escribes por WhatsApp, Instagram, Facebook o correo.</span></li>
+        <li><span>Datos para la reserva y el contrato: nombre completo, número de documento, fechas de la estadía y número de personas.</span></li>
+        <li><span>La lista de las personas que van a ingresar a la finca, para el control de ingreso.</span></li>
+        <li><span>Comprobantes de pago de la reserva, el saldo y el depósito, y los datos necesarios para devolver el depósito.</span></li>
+      </ul>
+      <p class="note">Esta página no tiene formularios ni guarda datos de quien la visita. No pedimos datos de menores de edad, salvo el nombre cuando hacen parte de la lista de ingreso.</p>
+    </section>
+
+    <section class="sec" id="finalidades">
+      <div class="sec-head"><span class="ic">🎯</span><div><small>03 · FINALIDADES</small><h2>Para qué los usamos</h2></div></div>
+      <ul class="rules">
+        <li><span>Responder tus mensajes, cotizar y confirmar la disponibilidad.</span></li>
+        <li><span>Hacer la reserva, firmar el contrato y gestionar los pagos y la devolución del depósito.</span></li>
+        <li><span>Controlar quién ingresa a la finca, por la seguridad de los huéspedes y del lugar.</span></li>
+        <li><span>Atender quejas, reclamos o daños durante la estadía.</span></li>
+        <li><span>Enviarte promociones o novedades de la finca, solo si nos autorizas. Puedes pedir que dejemos de hacerlo cuando quieras.</span></li>
+      </ul>
+      <p class="note">No vendemos ni alquilamos tus datos.</p>
+    </section>
+
+    <section class="sec" id="compartimos">
+      <div class="sec-head"><span class="ic">🤝</span><div><small>04 · CON QUIÉN LOS COMPARTIMOS</small><h2>Con quién los compartimos</h2></div></div>
+      <ul class="rules dot">
+        <li><span><b>WhatsApp, Instagram y Facebook (Meta):</b> donde se dan las conversaciones.</span></li>
+        <li><span><b>Google (Gmail y Google Drive):</b> donde guardamos correos, contratos y el registro de reservas.</span></li>
+        <li><span><b>Bancos y plataformas de pago:</b> para recibir pagos y devolver el depósito.</span></li>
+        <li><span><b>El mayordomo de la finca:</b> recibe la lista de ingreso para el control en portería.</span></li>
+        <li><span><b>Autoridades:</b> solo cuando la ley lo exija.</span></li>
+      </ul>
+      <p class="note">Algunas de estas plataformas guardan la información fuera de Colombia y tienen sus propias políticas de privacidad. Al aceptar esta política, autorizas el tratamiento de tus datos en ellas.</p>
+    </section>
+
+    <section class="sec" id="derechos">
+      <div class="sec-head"><span class="ic">✋</span><div><small>05 · TUS DERECHOS</small><h2>Tus derechos</h2></div></div>
+      <ul class="rules">
+        <li><span>Conocer, actualizar y corregir tus datos.</span></li>
+        <li><span>Pedir prueba de la autorización que nos diste.</span></li>
+        <li><span>Saber cómo hemos usado tus datos.</span></li>
+        <li><span>Revocar la autorización y pedir que borremos tus datos, cuando no haya un deber legal o contractual de conservarlos.</span></li>
+        <li><span>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC).</span></li>
+        <li><span>Consultar tus datos gratis.</span></li>
+      </ul>
+    </section>
+
+    <section class="sec" id="reclamos">
+      <div class="sec-head"><span class="ic">📨</span><div><small>06 · CONSULTAS Y RECLAMOS</small><h2>Cómo hacer una consulta o reclamo</h2></div></div>
+      <p>Escríbenos al correo o al WhatsApp con tu nombre, tu correo o celular y lo que necesitas.</p>
+      <div class="grid2">
+        <div class="contact"><small>Consultas</small><b>Qué datos tenemos tuyos. Respondemos en máximo 10 días hábiles; si necesitamos más tiempo te avisamos y tenemos hasta 5 días hábiles más.</b></div>
+        <div class="contact"><small>Reclamos</small><b>Corregir, actualizar, borrar o revocar. Respondemos en máximo 15 días hábiles; si necesitamos más tiempo te avisamos y tenemos hasta 8 días hábiles más.</b></div>
+      </div>
+    </section>
+
+    <section class="sec" id="seguridad">
+      <div class="sec-head"><span class="ic">🔐</span><div><small>07 · SEGURIDAD Y CONSERVACIÓN</small><h2>Seguridad y tiempo de conservación</h2></div></div>
+      <p>Usamos medidas razonables para proteger tus datos y solo los ve quien los necesita para atender tu reserva.</p>
+      <p>Los guardamos mientras haya una reserva o relación contigo, y después el tiempo que exija la ley (por ejemplo, para temas contables o del contrato), o hasta que pidas que los borremos si no hay obligación de guardarlos.</p>
+    </section>
+
+    <section class="sec" id="cambios">
+      <div class="sec-head"><span class="ic">🔄</span><div><small>08 · CAMBIOS</small><h2>Cambios a esta política</h2></div></div>
+      <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha. Si el cambio es importante, te avisaremos por WhatsApp o correo.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hacienda Antares · Finca en alquiler</span>
+    <span><a href="reglamento.html">Reglamento</a> · <a href="index.html">Inicio</a></span>
+  </div>
+</footer>
+
+<script>
+const links=[...document.querySelectorAll('.tabs a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
