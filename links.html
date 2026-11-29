@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Links · Hacienda Antares</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Todos los links de Hacienda Antares: reservas por WhatsApp, disponibilidad, fotos, ubicación y redes.">
+<meta property="og:title" content="Hacienda Antares · Finca en alquiler">
+<meta property="og:description" content="Reservas, disponibilidad, fotos, ubicación y redes.">
+<meta property="og:image" content="https://haciendantares.com/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#FBFCF7;--surface:#FFFFFF;--ink:#1E2B24;--muted:#5D6B63;
+  --green:#2E8B57;--green-soft:#E3F3E9;--sun:#FFC93C;--sun-soft:#FFF4D1;
+  --coral:#E8603E;--line:#E4EAE3;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"DM Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);
+  background-image:radial-gradient(circle at 50% -10%, var(--sun-soft) 0, transparent 55%)}
+.wrap{max-width:480px;margin:0 auto;padding:48px max(18px, env(safe-area-inset-left, 0px)) 40px}
+.head{text-align:center;margin-bottom:28px}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--sun);margin:0 auto 14px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 24px rgba(30,43,36,.12)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font:800 28px/1.1 var(--display);letter-spacing:-.02em;margin:0}
+.head p{margin:6px 0 0;color:var(--muted)}
+.links{display:grid;gap:12px}
+.link{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;transition:transform .15s, box-shadow .15s}
+.link:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,43,36,.08)}
+.link:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.link .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;font-size:20px;flex:none}
+.link .ic svg{width:22px;height:22px}
+.link span{flex:1;min-width:0}
+.link small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
+.link::after{content:"›";font-size:24px;color:var(--muted);line-height:1}
+.link.main{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 8px 24px rgba(46,139,87,.28)}
+.link.main .ic{background:rgba(255,255,255,.18);color:#fff}
+.link.main small,.link.main::after{color:rgba(255,255,255,.85)}
+.label{font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 4px 0}
+.social{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.social a{width:48px;height:48px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.social a:hover{background:var(--ink);color:#fff}
+.social svg{width:22px;height:22px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:26px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <div class="avatar"><img src="logo.png" alt="Logo de Hacienda Antares"></div>
+    <h1>Hacienda Antares</h1>
+    <p>Finca en alquiler · a 20 min de Cali</p>
+  </div>
+
+  <div class="links">
+    <a class="link main js-wa" href="https://wa.me/573174287007" target="_blank" rel="noopener">
+      <i class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.6-.2 1.2z"/></svg></i>
+      <span>Reservar por WhatsApp<small>317 428 7007</small></span>
+    </a>
+    <a class="link" href="disponibilidad.html">
+      <i class="ic">📅</i><span>Ver disponibilidad<small>Fechas libres</small></span>
+    </a>
+    <a class="link" href="fotos.html">
+      <i class="ic">📸</i><span>Fotos de la finca</span>
+    </a>
+    <a class="link" href="index.html">
+      <i class="ic">🏡</i><span>Página web<small>haciendantares.com</small></span>
+    </a>
+
+    <p class="label">Antes de venir</p>
+    <a class="link" href="https://goo.gl/maps/NSRhZvevs2oQi3ZB6" target="_blank" rel="noopener">
+      <i class="ic">📍</i><span>Cómo llegar<small>El Bolo San Isidro, Candelaria</small></span>
+    </a>
+    <a class="link js-wa-visita" href="https://wa.me/573174287007" target="_blank" rel="noopener">
+      <i class="ic">👀</i><span>Agendar una visita<small>Lunes a viernes, 8 a.m. a 4 p.m.</small></span>
+    </a>
+    <a class="link" href="reglamento.html">
+      <i class="ic">📋</i><span>Reglamento<small>Horarios, reglas y condiciones</small></span>
+    </a>
+  </div>
+
+  <div class="social">
+    <a href="https://www.instagram.com/haciendaantares" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a href="https://www.facebook.com/haciendaantares" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a>
+    <a href="mailto:haciendantares@gmail.com" aria-label="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+  </div>
+
+  <footer>© <span id="year"></span> Hacienda Antares · <a href="privacidad.html">Privacidad</a></footer>
+</main>
+<script>
+const WA = "573174287007";
+const msg = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll(".js-wa").forEach(a => a.href = msg("Hola, quiero información para alquilar Hacienda Antares."));
+document.querySelectorAll(".js-wa-visita").forEach(a => a.href = msg("Hola, quiero agendar una visita a Hacienda Antares. El día y la hora serían: "));
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
