@@ -149,6 +149,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="free-list" id="freeList"></div>
   </section>
 
+  <section class="free" id="weekdayBox" hidden>
+    <h2>Fechas disponibles entre semana</h2>
+    <div class="free-list" id="weekdayList"></div>
+  </section>
+
   <div class="toolbar">
     <span class="range" id="range"></span>
     <div class="arrows">
@@ -271,6 +276,42 @@ function freeWeekends(){
   document.getElementById("freeBox").hidden = false;
 }
 
+function freeWeekdays(){
+  const list = document.getElementById("weekdayList"); list.innerHTML = "";
+  const mes = d => MESES[d.getMonth()].slice(0,3);
+  const runs = [];
+  let run = null;
+  for (let i = 0; i < 26*7 && runs.length < 6; i++){
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const dow = d.getDay();
+    const libre = dow >= 1 && dow <= 5 && !busy.has(key(d));
+    if (libre){
+      if (run) run.end = d; else run = {start: d, end: d};
+    } else if (run){
+      runs.push(run); run = null;
+    }
+  }
+  if (run && runs.length < 6) runs.push(run);
+  runs.forEach(({start, end}) => {
+    let txt, msg;
+    if (+start === +end){
+      txt = `${start.getDate()} ${mes(start)}`;
+      msg = `Hola, quiero reservar Hacienda Antares el ${start.getDate()} de ${MESES[start.getMonth()]}.`;
+    } else if (start.getMonth() === end.getMonth()){
+      txt = `${start.getDate()}–${end.getDate()} ${mes(start)}`;
+      msg = `Hola, quiero reservar Hacienda Antares del ${start.getDate()} al ${end.getDate()} de ${MESES[start.getMonth()]}.`;
+    } else {
+      txt = `${start.getDate()} ${mes(start)} – ${end.getDate()} ${mes(end)}`;
+      msg = `Hola, quiero reservar Hacienda Antares del ${start.getDate()} de ${MESES[start.getMonth()]} al ${end.getDate()} de ${MESES[end.getMonth()]}.`;
+    }
+    const a = document.createElement("a");
+    a.href = wa(msg); a.target = "_blank"; a.rel = "noopener"; a.textContent = txt;
+    list.appendChild(a);
+  });
+  if (!runs.length) list.innerHTML = `<span class="free-empty">Por ahora no hay fechas libres entre semana</span>`;
+  document.getElementById("weekdayBox").hidden = false;
+}
+
 document.getElementById("prev").onclick = () => { offset = Math.max(0, offset - MESES_VISIBLES); render(); };
 document.getElementById("next").onclick = () => { offset += MESES_VISIBLES; render(); };
 
@@ -284,7 +325,7 @@ load().then(res => {
     for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) busy.add(key(d));
   });
   document.getElementById("status").hidden = true;
-  render(); freeWeekends();
+  render(); freeWeekends(); freeWeekdays();
 }).catch(() => {
   const s = document.getElementById("status");
   s.className = "status err";
