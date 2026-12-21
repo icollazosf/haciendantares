@@ -158,7 +158,7 @@ const Q = [
   {id:"mejorar", type:"text", title:"¿Qué podríamos mejorar?", hint:"Opcional", optional:true},
   {id:"recomendaria", type:"single", title:"¿Nos recomendarías a tus amigos o familia?", two:true, options:[["👍","Sí"],["👎","No"]]},
   {id:"conociste", type:"single", title:"¿Cómo nos conociste?", options:[["📸","Instagram"],["📘","Facebook"],["🔎","Google"],["🗣️","Recomendación de alguien"],["🔁","Ya había venido"],["✨","Otro"]]},
-  {id:"quien", type:"text", title:"¿Cuál es tu nombre y en qué fecha fue tu estadía?", hint:"Opcional. Así sabemos cuál fue tu reserva", optional:true}
+  {id:"quien", type:"text", title:"¿Cuál es tu nombre y en qué fecha fue tu estadía?", hint:"Opcional. Así sabemos cuál fue tu reserva", placeholder:"Ej: Ana, 13 de diciembre", optional:true}
 ];
 
 const answers = {};
@@ -210,8 +210,8 @@ function render(){
       }).join("") + `</div>` +
       (q.type === "multi" ? `<button class="btn" id="go" ${(sel||[]).length ? "" : "disabled"}>Siguiente →</button>` : "");
   } else {
-    body = `<textarea id="t" placeholder="Escribe tu mensaje…" aria-label="${esc(q.title)}">${esc(answers[q.id] || "")}</textarea>
-      <button class="btn" id="go" ${q.optional || (answers[q.id]||"").trim() ? "" : "disabled"}>Siguiente → <small>o Ctrl + Enter</small></button>`;
+    body = `<textarea id="t" placeholder="${esc(q.placeholder || "Escribe tu mensaje…")}" aria-label="${esc(q.title)}">${esc(answers[q.id] || "")}</textarea>
+      <button class="btn" id="go" ${q.optional || (answers[q.id]||"").trim() ? "" : "disabled"}>${i === Q.length - 1 ? "Enviar" : "Siguiente →"} <small>o Ctrl + Enter</small></button>`;
   }
   const back = i > 0 ? `<button class="skip" id="back">← Volver</button>` : "";
   if (q.many) body = body.replace('class="opts ', 'class="opts many ');
