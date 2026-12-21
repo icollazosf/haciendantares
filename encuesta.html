@@ -92,6 +92,7 @@ input[type=range].set::-moz-range-thumb{border-color:var(--green-hi);background:
 .opt[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--green-hi);color:#0E1A12;font:700 14px/24px var(--body)}
 .opts.many .opt{padding:16px 10px;gap:8px;font-size:15.5px}
 .opts.many .em{width:48px;height:48px;font-size:24px}
+.opts.many .opt:last-child:nth-child(odd){grid-column:1/-1}
 .opt kbd{position:absolute;top:10px;left:12px;font:600 11px/1 var(--body);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:3px 5px}
 
 /* Text */
@@ -153,8 +154,7 @@ const RESENA_GOOGLE = "https://search.google.com/local/writereview?placeid=ChIJY
 const Q = [
   {id:"calificacion", type:"stars", title:"¿Cómo calificarías tu estadía?", hint:"1 es muy mala y 5 es excelente"},
   {id:"disfruto", type:"multi", many:true, title:"¿Qué disfrutaste más durante tu estadía?", hint:"Puedes elegir varias",
-    options:[["🏊","Piscina"],["⚽","Cancha de fútbol"],["🎱","Billar"],["🏓","Ping pong"],["🎯","Sapo"],["🛝","Juegos para niños"],
-      ["🔥","Asador y sancocho en leña"],["🍳","Cocina al aire libre"],["🍽️","Comedor y sala"],["🛏️","Camas cómodas"],["🚗","Parqueadero privado"],["🌳","Zonas verdes"]]},
+    options:[["🏊","La piscina"],["🌳","Las zonas verdes"],["⚽","Cancha y juegos"],["🔥","Asador y kiosko"],["🔒","La privacidad (finca solo para ustedes)"],["💬","La atención por WhatsApp"],["🤝","La atención de Fernando y el equipo de Hacienda Antares"]]},
   {id:"mejorar", type:"text", title:"¿Qué podríamos mejorar?", hint:"Opcional", optional:true},
   {id:"volveria", type:"single", title:"¿Volverías a hospedarte con nosotros?", options:[["😊","Sí"],["🙁","No"],["🤔","Quizá"]]},
   {id:"inconveniente", type:"single", title:"¿Tuviste algún inconveniente durante tu estadía?", two:true, options:[["⚠️","Sí"],["✅","No"]]},
