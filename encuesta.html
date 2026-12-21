@@ -44,7 +44,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);display:flex;flex-direction:column;
   padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 .top{display:flex;align-items:center;gap:10px;padding-block:18px 0;max-width:820px;width:100%;margin:0 auto}
-.top img{width:34px;height:34px;border-radius:9px}
+.top img{width:34px;height:34px;border-radius:50%;object-fit:cover}
 .top b{font:800 18px/1 var(--display)}
 .top small{display:block;font-size:12px;color:var(--muted)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding-block:20px 32px}
@@ -110,7 +110,7 @@ textarea::placeholder{color:#6E7570}
 
 /* End */
 .end{text-align:center}
-.end img{width:64px;height:64px;border-radius:16px;margin-bottom:22px}
+.end img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:22px}
 .spinner{width:84px;height:84px;margin:0 auto 26px;border-radius:50%;border:8px solid var(--ring);border-top-color:var(--green);animation:spin 1s linear infinite}
 .done-mark{width:84px;height:84px;margin:0 auto 26px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:42px;color:#0E1A12}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -140,7 +140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <header class="top">
-  <img src="favicon.png" alt="">
+  <img src="logo.png" alt="">
   <div><b>Hacienda Antares</b><small>Encuesta para huéspedes</small></div>
 </header>
 
@@ -295,7 +295,7 @@ document.addEventListener("keydown", e => {
 async function finish(){
   bar.style.width = "100%";
   stage.innerHTML = `<div class="step end">
-    <img src="favicon.png" alt="">
+    <img src="logo.png" alt="">
     <div class="spinner" id="spin"></div>
     <h1>Gracias por compartir tu experiencia</h1>
     <p>Tu opinión sobre Hacienda Antares nos ayuda a conocer mejor tu estadía.</p>
