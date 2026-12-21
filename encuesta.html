@@ -74,6 +74,14 @@ input[type=range].set::-webkit-slider-thumb{border-color:var(--green-hi);backgro
 input[type=range].set::-moz-range-thumb{border-color:var(--green-hi);background:var(--green-hi)}
 .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;margin-top:4px}
 
+/* Stars */
+.stars{display:flex;justify-content:center;gap:clamp(6px,2vw,14px)}
+.star{flex:1 1 0;max-width:96px;aspect-ratio:1;border-radius:18px;border:1.5px solid var(--line);background:var(--tile);color:#4A4E4B;font-size:clamp(30px,7vw,44px);line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:color .15s,border-color .15s,transform .15s;min-width:0;padding:0}
+.star span{font:600 13px/1 var(--body);color:var(--muted)}
+.star.on,.star.hover{color:var(--sun);border-color:rgba(255,201,60,.55)}
+.star:hover{transform:translateY(-2px)}
+.stars-scale{max-width:540px;margin:10px auto 0}
+
 /* Options */
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .opts.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;margin:0 auto}
@@ -82,6 +90,8 @@ input[type=range].set::-moz-range-thumb{border-color:var(--green-hi);background:
 .opt .em{width:64px;height:64px;border-radius:50%;background:#2C2E2D;display:grid;place-items:center;font-size:30px}
 .opt[aria-pressed=true]{border-color:var(--green-hi);background:rgba(74,138,92,.14)}
 .opt[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--green-hi);color:#0E1A12;font:700 14px/24px var(--body)}
+.opts.many .opt{padding:16px 10px;gap:8px;font-size:15.5px}
+.opts.many .em{width:48px;height:48px;font-size:24px}
 .opt kbd{position:absolute;top:10px;left:12px;font:600 11px/1 var(--body);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:3px 5px}
 
 /* Text */
@@ -141,9 +151,10 @@ const RESENA_GOOGLE = "https://search.google.com/local/writereview?placeid=ChIJY
 /* ======================== */
 
 const Q = [
-  {id:"calificacion", type:"slider", title:"¿Cómo calificarías tu estadía?", hint:"0 es muy mala y 10 es excelente", min:0, max:10},
-  {id:"disfruto", type:"multi", title:"¿Qué disfrutaste más durante tu estadía?", hint:"Puedes elegir varias",
-    options:[["🛏️","La habitación"],["😊","La atención del equipo"],["🍽️","La comida"],["📍","La ubicación"],["🏨","Las instalaciones"]]},
+  {id:"calificacion", type:"stars", title:"¿Cómo calificarías tu estadía?", hint:"1 es muy mala y 5 es excelente"},
+  {id:"disfruto", type:"multi", many:true, title:"¿Qué disfrutaste más durante tu estadía?", hint:"Puedes elegir varias",
+    options:[["🏊","Piscina"],["⚽","Cancha de fútbol"],["🎱","Billar"],["🏓","Ping pong"],["🎯","Sapo"],["🛝","Juegos para niños"],
+      ["🔥","Asador y sancocho en leña"],["🍳","Cocina al aire libre"],["🍽️","Comedor y sala"],["🛏️","Camas cómodas"],["🚗","Parqueadero privado"],["🌳","Zonas verdes"]]},
   {id:"mejorar", type:"text", title:"¿Qué podríamos mejorar?", hint:"Opcional", optional:true},
   {id:"volveria", type:"single", title:"¿Volverías a hospedarte con nosotros?", options:[["😊","Sí"],["🙁","No"],["🤔","Quizá"]]},
   {id:"inconveniente", type:"single", title:"¿Tuviste algún inconveniente durante tu estadía?", two:true, options:[["⚠️","Sí"],["✅","No"]]},
@@ -178,7 +189,12 @@ function render(){
   const q = Q[i];
   progress();
   let body = "";
-  if (q.type === "slider"){
+  if (q.type === "stars"){
+    const sel = answers[q.id];
+    body = `<div class="stars" role="radiogroup" aria-label="${esc(q.title)}">` +
+      [1,2,3,4,5].map(n => `<button class="star ${sel && n <= sel ? "on" : ""}" data-n="${n}" role="radio" aria-checked="${sel === n}" aria-label="${n} de 5">★<span>${n}</span></button>`).join("") +
+      `</div><div class="scale stars-scale"><span>Muy mala</span><span>Excelente</span></div>`;
+  } else if (q.type === "slider"){
     const has = answers[q.id] !== undefined, v = has ? answers[q.id] : q.min;
     body = `<div class="range-wrap">
       <div class="big-num ${has ? "" : "empty"}" id="num">${has ? v : "Desliza para responder"}</div>
@@ -198,6 +214,7 @@ function render(){
       <button class="btn" id="go" ${q.optional || (answers[q.id]||"").trim() ? "" : "disabled"}>Siguiente → <small>o Ctrl + Enter</small></button>`;
   }
   const back = i > 0 ? `<button class="skip" id="back">← Volver</button>` : "";
+  if (q.many) body = body.replace('class="opts ', 'class="opts many ');
   stage.innerHTML = `<div class="step"><h1>${esc(q.title)}</h1>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : `<p class="hint">&nbsp;</p>`}${body}${back}</div>`;
 
   const go = document.getElementById("go");
@@ -209,6 +226,14 @@ function render(){
     const set = () => { answers[q.id] = +r.value; r.classList.add("set"); r.style.setProperty("--p", (r.value - q.min) / (q.max - q.min) * 100 + "%");
       num.textContent = r.value; num.classList.remove("empty"); go.disabled = false; };
     r.addEventListener("input", set); r.addEventListener("change", set);
+  }
+  if (q.type === "stars"){
+    const stars = [...stage.querySelectorAll(".star")];
+    stars.forEach(s => {
+      s.onclick = () => { answers[q.id] = +s.dataset.n; render(); setTimeout(next, 320); };
+      s.onmouseenter = () => stars.forEach(x => x.classList.toggle("hover", +x.dataset.n <= +s.dataset.n));
+      s.onmouseleave = () => stars.forEach(x => x.classList.remove("hover"));
+    });
   }
   if (q.type === "multi" || q.type === "single"){
     stage.querySelectorAll(".opt").forEach(btn => btn.onclick = () => choose(q, btn.dataset.v));
@@ -237,6 +262,7 @@ function choose(q, v){
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "TEXTAREA") return;
   const q = Q[i]; if (!q || stage.querySelector(".end")) return;
+  if (q.type === "stars" && /^[1-5]$/.test(e.key)){ answers[q.id] = +e.key; render(); setTimeout(next, 320); return; }
   if ((q.type === "multi" || q.type === "single") && /^[a-z]$/i.test(e.key)){
     const n = e.key.toUpperCase().charCodeAt(0) - 65;
     if (q.options[n]) choose(q, q.options[n][1]);
@@ -271,7 +297,7 @@ async function finish(){
   const after = document.getElementById("after");
   let html = "";
   if (!ok) html += `<p class="err">No pudimos guardar tus respuestas. Si puedes, escríbenos por WhatsApp al 317 428 7007.</p>`;
-  if (data.calificacion >= 9 && data.inconveniente !== "Sí"){
+  if (data.calificacion === 5 && data.inconveniente !== "Sí"){
     html += `<div class="review"><b>¡Qué bueno que te gustó!</b><span>¿Nos ayudas con una reseña en Google? Le sirve a otras familias para encontrarnos.</span><br>
       <a href="${RESENA_GOOGLE}" target="_blank" rel="noopener">⭐ Dejar reseña en Google</a></div>`;
   }
