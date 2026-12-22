@@ -89,6 +89,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(251,252,247,.88);backdro
 .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(44px, 7vw, 84px);font-weight:800;margin-block:14px 18px}
 .hero h1 span{background:linear-gradient(transparent 62%, var(--sun) 62%);padding-inline:4px}
+.hero h1 small{display:block;font-size:.42em;line-height:1.2;margin-top:16px;letter-spacing:-.01em;color:var(--green)}
+.hero h1 small::first-letter{text-transform:uppercase}
+.hero h1 .c{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .hero p.lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 28px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .proof{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:22px 0 0;font-size:17px;color:var(--muted)}
@@ -299,7 +302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">Palmira · A 20 min de Cali</span>
-        <h1>Hacienda <span>Antares</span></h1>
+        <h1>Hacienda <span>Antares</span><i class="c">:</i> <small>finca en alquiler cerca de Cali, en El Bolo</small></h1>
         <p class="lead">Hacienda Antares es una finca en alquiler para hasta 30 personas, a 20 minutos de Cali. Tiene piscina, cancha, billar, ping pong, asador y mucha zona verde, solo para tu grupo.</p>
         <div class="hero-actions">
           <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">
