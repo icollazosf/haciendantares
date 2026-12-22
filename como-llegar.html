@@ -280,6 +280,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .map{width:100%;height:380px;border:0;border-radius:var(--r);display:block;background:var(--green-soft)}
 .route .btn{margin-top:4px}
 @media (max-width:900px){.links2,.w2{grid-template-columns:1fr}.map{height:300px}}
+.route .find-h{max-width:none;margin-bottom:24px}
+.find{display:grid;grid-template-columns:5fr 7fr;gap:20px;align-items:stretch}
+.find-steps{background:var(--surface);border-radius:var(--r);padding:32px 28px;display:flex;align-items:center}
+.find-steps .route-steps{margin:0}
+.find .map{height:100%;min-height:460px}
+@media (max-width:900px){.find{grid-template-columns:1fr}.find-steps{padding:24px 20px}.find .map{height:340px;min-height:0}}
 </style>
 </head>
 <body>
@@ -324,10 +330,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section class="block route">
-    <div class="wrap route-grid">
-      <div>
-        <span class="eyebrow">Paso a paso</span>
-        <h2>¿Cómo encontrar la finca?</h2>
+    <div class="wrap">
+      <span class="eyebrow">Paso a paso</span>
+      <h2 class="find-h">¿Cómo encontrar la finca?</h2>
+      <div class="find">
+      <div class="find-steps">
         <ol class="route-steps">
         <li><b>Llega al Bolo San Isidro</b><span>Busca el Callejón Las Palmas.</span></li>
         <li><b>Ubica la Panadería Los Ángeles</b><span>Queda justo en la esquina antes de entrar al callejón. Si te pierdes, pregunta por ella.</span></li>
@@ -336,6 +343,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </ol>
       </div>
       <iframe class="map" loading="lazy" title="Mapa de Hacienda Antares" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Hacienda+Antares+Colombia,+El+Bolo+San+Isidro,+Palmira&amp;ll=3.4669189,-76.3254109&amp;z=15&amp;output=embed"></iframe>
+      </div>
     </div>
   </section>
 
