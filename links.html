@@ -118,7 +118,7 @@ const WA = "573174287007";
 const msg = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll(".js-wa").forEach(a => a.href = msg("Hola, quiero información para alquilar Hacienda Antares."));
 document.querySelectorAll(".js-wa-visita").forEach(a => a.href = msg("Hola, quiero agendar una visita a Hacienda Antares. El día y la hora serían: "));
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = Math.max(2027, new Date().getFullYear());
 </script>
 </body>
 </html>

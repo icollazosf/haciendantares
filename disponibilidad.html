@@ -192,7 +192,7 @@ const DIAS = ["L","M","M","J","V","S","D"];
 const DIAS_LARGOS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll(".js-wa").forEach(a => a.href = wa("Hola, quiero consultar disponibilidad en Hacienda Antares."));
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = Math.max(2027, new Date().getFullYear());
 
 const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const today = new Date(); today.setHours(0,0,0,0);

@@ -506,7 +506,7 @@ const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG
 document.querySelectorAll(".js-wa").forEach(a => a.href = waUrl);
 document.querySelectorAll(".js-wa-visita").forEach(a => a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero agendar una visita a Hacienda Antares. El día y la hora serían: ")}`);
 document.querySelector(".js-phone").textContent = CONFIG.telefonoVisible;
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = Math.max(2027, new Date().getFullYear());
 
 document.getElementById("heroImg").src = IMG.pool;
 
