@@ -575,7 +575,7 @@ const FOTOS = [
   {k:"cancha", t:"Cancha de fútbol", c:"big"},
   {k:"billar", t:"Billar", c:"tall"},
   {k:"entrada", t:"Piscina", c:""},
-  {k:"comedor", t:"Para tus eventos", c:"tall"},
+  {k:"comedor", t:"Para tus eventos", a:"Mesa decorada para eventos", c:"tall"},
   {k:"jardin", t:"Jardines", c:""},
   {k:"sala", t:"Sala", c:""},
   {k:"habitacion", t:"Habitaciones", c:""},
@@ -597,7 +597,7 @@ FOTOS.forEach((f, i) => {
   const b = document.createElement("button");
   if (f.c) b.className = f.c;
   b.setAttribute("aria-label", `Ver foto: ${f.t}`);
-  b.innerHTML = `<img loading="lazy" src="${IMG[f.k]}" alt="${f.t} en Hacienda Antares"><figcaption>${f.t}</figcaption>`;
+  b.innerHTML = `<img loading="lazy" src="${IMG[f.k]}" alt="${f.a || f.t} en Hacienda Antares"><figcaption>${f.t}</figcaption>`;
   b.onclick = () => open(i);
   g.appendChild(b);
 });
