@@ -197,6 +197,15 @@ section.block{padding-block:56px}
 footer a{color:inherit}
 
 /* CTA */
+.faq{display:grid;gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.q summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;cursor:pointer;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";font:700 24px/1 var(--display);color:var(--green);flex:none}
+.q[open] summary::after{content:"–"}
+.q summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:var(--r)}
+.q h3{font-size:18px;margin:0}
+.q p{margin:0;padding:0 20px 20px;color:var(--muted);max-width:46em}
 .cta{margin-block:20px 60px;border-radius:30px;background:var(--green);color:#fff;padding:48px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
 .cta::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--sun);opacity:.9}
 .cta h2{font-size:clamp(30px, 4vw, 46px);position:relative;z-index:1}
@@ -242,6 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Dónde queda Hacienda Antares?", "acceptedAnswer": {"@type": "Answer", "text": "Hacienda Antares queda en el corregimiento El Bolo San Isidro, en Candelaria (Valle del Cauca), a 20 minutos de Cali. La dirección es Callejón Las Palmas 3-605."}}, {"@type": "Question", "name": "¿Cuántas personas caben en la finca?", "acceptedAnswer": {"@type": "Answer", "text": "Caben hasta 30 personas. La finca se alquila de forma exclusiva, así que solo está tu grupo."}}, {"@type": "Question", "name": "¿Qué incluye el alquiler?", "acceptedAnswer": {"@type": "Answer", "text": "Incluye piscina, cancha de fútbol, billar, ping pong, sapo, juegos para niños, asador, cocina al aire libre, comedor, sala, camas con sábanas y almohadas, y parqueadero privado."}}, {"@type": "Question", "name": "¿Qué debo llevar?", "acceptedAnswer": {"@type": "Answer", "text": "Debes llevar cobijas, toallas, papel higiénico, jabón, shampoo, agua potable, hielo, lavaloza, vasos y platos desechables, y carbón o leña si van a hacer asado o sancocho."}}, {"@type": "Question", "name": "¿Cuánto cuesta alquilar la finca?", "acceptedAnswer": {"@type": "Answer", "text": "El precio depende de la fecha y de cuántas personas vayan. Escríbenos por WhatsApp al 317 428 7007 y te enviamos el valor."}}, {"@type": "Question", "name": "¿Cómo se reserva?", "acceptedAnswer": {"@type": "Answer", "text": "Se reserva por WhatsApp pagando el 50% del valor. El saldo se paga al ingresar. Si cancelas, no se devuelve el dinero pagado."}}, {"@type": "Question", "name": "¿A qué hora se entra y se sale?", "acceptedAnswer": {"@type": "Answer", "text": "El ingreso es a la 1:00 p.m. y la salida es a las 5:00 p.m. del último día. Salir después de esa hora cuesta $15.000 por persona."}}, {"@type": "Question", "name": "¿Los niños pagan?", "acceptedAnswer": {"@type": "Answer", "text": "Los niños de 2 años o menos no pagan. Desde los 3 años pagan igual que un adulto."}}, {"@type": "Question", "name": "¿Puedo llevar a mi mascota?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, las mascotas son bienvenidas. No pueden entrar a la piscina ni subirse a las camas, los muebles o las hamacas, y su dueño responde por la limpieza y los daños."}}, {"@type": "Question", "name": "¿Puedo conocer la finca antes de reservar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, puedes visitarla de lunes a viernes, de 8:00 a.m. a 4:00 p.m., coordinando antes por WhatsApp. No hay visitas los sábados, domingos ni festivos."}}]}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -435,6 +445,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div><b>Reglamento y condiciones</b><span>Horarios, tarifas, depósito, qué traer, mascotas y multas. Léelo antes de reservar.</span></div>
         <span class="rules-go">Ver reglamento →</span>
       </a>
+    </div>
+  </section>
+
+  <section class="block" id="preguntas">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Preguntas frecuentes</span><h2>¿Tienes dudas?</h2></div>
+        <p>Lo que más nos preguntan antes de reservar.</p>
+      </div>
+      <div class="faq">
+        <details class="q" open>
+          <summary><h3>¿Dónde queda Hacienda Antares?</h3></summary>
+          <p>Hacienda Antares queda en el corregimiento El Bolo San Isidro, en Candelaria (Valle del Cauca), a 20 minutos de Cali. La dirección es Callejón Las Palmas 3-605.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Cuántas personas caben en la finca?</h3></summary>
+          <p>Caben hasta 30 personas. La finca se alquila de forma exclusiva, así que solo está tu grupo.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Qué incluye el alquiler?</h3></summary>
+          <p>Incluye piscina, cancha de fútbol, billar, ping pong, sapo, juegos para niños, asador, cocina al aire libre, comedor, sala, camas con sábanas y almohadas, y parqueadero privado.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Qué debo llevar?</h3></summary>
+          <p>Debes llevar cobijas, toallas, papel higiénico, jabón, shampoo, agua potable, hielo, lavaloza, vasos y platos desechables, y carbón o leña si van a hacer asado o sancocho.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Cuánto cuesta alquilar la finca?</h3></summary>
+          <p>El precio depende de la fecha y de cuántas personas vayan. Escríbenos por WhatsApp al 317 428 7007 y te enviamos el valor.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Cómo se reserva?</h3></summary>
+          <p>Se reserva por WhatsApp pagando el 50% del valor. El saldo se paga al ingresar. Si cancelas, no se devuelve el dinero pagado.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿A qué hora se entra y se sale?</h3></summary>
+          <p>El ingreso es a la 1:00 p.m. y la salida es a las 5:00 p.m. del último día. Salir después de esa hora cuesta $15.000 por persona.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Los niños pagan?</h3></summary>
+          <p>Los niños de 2 años o menos no pagan. Desde los 3 años pagan igual que un adulto.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Puedo llevar a mi mascota?</h3></summary>
+          <p>Sí, las mascotas son bienvenidas. No pueden entrar a la piscina ni subirse a las camas, los muebles o las hamacas, y su dueño responde por la limpieza y los daños.</p>
+        </details>
+        <details class="q">
+          <summary><h3>¿Puedo conocer la finca antes de reservar?</h3></summary>
+          <p>Sí, puedes visitarla de lunes a viernes, de 8:00 a.m. a 4:00 p.m., coordinando antes por WhatsApp. No hay visitas los sábados, domingos ni festivos.</p>
+        </details>
+      </div>
     </div>
   </section>
 
